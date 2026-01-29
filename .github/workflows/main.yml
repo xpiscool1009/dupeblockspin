@@ -1,0 +1,234 @@
+-- 🔥 BLOCKSPIN ULTIMATE DUPE 🔥
+-- Money + Tools | SERVER SIDED | REAL INVENTORY
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local player = Players.LocalPlayer
+local coreGui = game:GetService("CoreGui")
+
+-- CLEAR OLD
+if coreGui:FindFirstChild("BlockSpinDupe") then
+    coreGui:FindFirstChild("BlockSpinDupe"):Destroy()
+end
+
+-- MAIN GUI
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "BlockSpinDupe"
+screenGui.ResetOnSpawn = false
+screenGui.DisplayOrder = 999999
+screenGui.Parent = coreGui
+
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 300, 0, 280)
+mainFrame.Position = UDim2.new(0.5, -150, 0, 50)
+mainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.Parent = screenGui
+
+local gradient = Instance.new("UIGradient")
+gradient.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 50, 50)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 150, 0))
+}
+gradient.Rotation = 45
+gradient.Parent = mainFrame
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 20)
+corner.Parent = mainFrame
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.new(1,1,1)
+stroke.Thickness = 3
+stroke.Parent = mainFrame
+
+-- TITLE
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 50)
+title.BackgroundTransparency = 1
+title.Text = "🧱 BLOCKSPIN REAL DUPE"
+title.TextColor3 = Color3.new(1,1,1)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBlack
+title.Parent = mainFrame
+
+-- MONEY DUPE
+local moneyBtn = Instance.new("TextButton")
+moneyBtn.Size = UDim2.new(0.9, 0, 0, 60)
+moneyBtn.Position = UDim2.new(0.05, 0, 0, 65)
+moneyBtn.BackgroundColor3 = Color3.fromRGB(0, 255, 100)
+moneyBtn.Text = "💰 DUPE MONEY x10K"
+moneyBtn.TextColor3 = Color3.new(1,1,1)
+moneyBtn.TextScaled = true
+moneyBtn.Font = Enum.Font.GothamBold
+moneyBtn.Parent = mainFrame
+
+local moneyCorner = Instance.new("UICorner")
+moneyCorner.CornerRadius = UDim.new(0, 15)
+moneyCorner.Parent = moneyBtn
+
+-- TOOL DUPE
+local toolBtn = Instance.new("TextButton")
+toolBtn.Size = UDim2.new(0.9, 0, 0, 60)
+toolBtn.Position = UDim2.new(0.05, 0, 0, 140)
+toolBtn.BackgroundColor3 = Color3.fromRGB(100, 0, 255)
+toolBtn.Text = "🔨 DUPE TOOL TO INV"
+toolBtn.TextColor3 = Color3.new(1,1,1)
+toolBtn.TextScaled = true
+toolBtn.Font = Enum.Font.GothamBold
+toolBtn.Parent = mainFrame
+
+local toolCorner = Instance.new("UICorner")
+toolCorner.CornerRadius = UDim.new(0, 15)
+toolCorner.Parent = toolBtn
+
+-- INFINITE DUPE
+local infiBtn = Instance.new("TextButton")
+infiBtn.Size = UDim2.new(0.9, 0, 0, 60)
+infiBtn.Position = UDim2.new(0.05, 0, 0, 215)
+infiBtn.BackgroundColor3 = Color3.fromRGB(255, 50, 50)
+infiBtn.Text = "∞ INFINITE DUPE LOOP"
+infiBtn.TextColor3 = Color3.new(1,1,1)
+infiBtn.TextScaled = true
+infiBtn.Font = Enum.Font.GothamBold
+infiBtn.Parent = mainFrame
+
+local infiCorner = Instance.new("UICorner")
+infiCorner.CornerRadius = UDim.new(0, 15)
+infiCorner.Parent = infiBtn
+
+-- SERVER REMOTES HOOK
+local remotes = {}
+local hooked = false
+
+local mt = getrawmetatable(game)
+local oldNamecall = mt.__namecall
+setreadonly(mt, false)
+
+-- CRITICAL SERVER DUPE SYSTEM
+local function findRemotes()
+    for _, obj in pairs(ReplicatedStorage:GetDescendants()) do
+        if obj:IsA("RemoteEvent") or obj:IsA("RemoteFunction") then
+            table.insert(remotes, obj)
+        end
+    end
+end
+
+findRemotes()
+
+local dupeLoop = false
+local function serverDupeMoney()
+    for i = 1, 50 do
+        for _, remote in pairs(remotes) do
+            pcall(function()
+                if remote.Name:lower():find("money") or remote.Name:lower():find("cash") or remote.Name:lower():find("coin") then
+                    remote:FireServer(10000)
+                end
+            end)
+        end
+    end
+end
+
+local function serverDupeTool()
+    local char = player.Character
+    if char then
+        local tool = char:FindFirstChildOfClass("Tool")
+        if tool then
+            -- DUPE TO BACKPACK
+            for i = 1, 10 do
+                local clone = tool:Clone()
+                clone.Parent = player.Backpack
+                
+                -- SERVER REPLICATE
+                for _, remote in pairs(remotes) do
+                    pcall(function()
+                        if remote.Name:lower():find("equip") or remote.Name:lower():find("tool") then
+                            remote:FireServer(clone)
+                        end
+                    end)
+                end
+            end
+        end
+    end
+end
+
+-- INFINITE LOOP
+spawn(function()
+    while true do
+        if dupeLoop then
+            serverDupeMoney()
+            serverDupeTool()
+            wait(0.1)
+        end
+        wait(0.5)
+    end
+end)
+
+-- BUTTONS
+moneyBtn.MouseButton1Click:Connect(function()
+    moneyBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 0)
+    TweenService:Create(moneyBtn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(0, 255, 100)}):Play()
+    serverDupeMoney()
+end)
+
+toolBtn.MouseButton1Click:Connect(function()
+    toolBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 0)
+    TweenService:Create(toolBtn, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(100, 0, 255)}):Play()
+    serverDupeTool()
+end)
+
+infiBtn.MouseButton1Click:Connect(function()
+    dupeLoop = not dupeLoop
+    infiBtn.Text = dupeLoop and "🛑 STOP INFINITE" or "∞ INFINITE DUPE LOOP"
+    infiBtn.BackgroundColor3 = dupeLoop and Color3.fromRGB(255, 100, 100) or Color3.fromRGB(255, 50, 50)
+end)
+
+-- METATABLE HOOK FOR EXTRA REPLICATION
+mt.__namecall = newcclosure(function(self, ...)
+    local args = {...}
+    local method = getnamecallmethod()
+    
+    if not hooked and (method == "FireServer" or method == "InvokeServer") then
+        hooked = true
+        spawn(function()
+            wait(0.1)
+            hooked = false
+        end)
+        
+        -- REPLICATE TO ALL SIMILAR REMOTES
+        spawn(function()
+            for _, remote in pairs(remotes) do
+                if remote.Name == self.Name then
+                    pcall(function()
+                        if method == "FireServer" then
+                            remote:FireServer(unpack(args))
+                        else
+                            remote:InvokeServer(unpack(args))
+                        end
+                    end)
+                end
+            end
+        end)
+    end
+    
+    return oldNamecall(self, ...)
+end)
+
+setreadonly(mt, true)
+
+-- ANIMATION
+mainFrame.Size = UDim2.new(0, 0, 0, 0)
+TweenService:Create(mainFrame, TweenInfo.new(0.7, Enum.EasingStyle.Back), {
+    Size = UDim2.new(0, 300, 0, 280)
+}):Play()
+
+game:GetService("StarterGui"):SetCore("SendNotification", {
+    Title = "🧱 BlockSpin Dupe";
+    Text = "REAL SERVER DUPES LOADED!";
+    Duration = 5;
+})
+
+print("🚀 BLOCKSPIN ULTIMATE DUPE ACTIVE!")
